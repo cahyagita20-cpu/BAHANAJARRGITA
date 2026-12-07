@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahan Ajar Interaktif Geografi - Konsep Dasar Wilayah & Perwilayahan</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            carto: {
+              cream: '#FAF8F5',
+              paper: '#F3EFEA',
+              emerald: '#065F46',
+              emeraldLight: '#10B981',
+              teal: '#0F766E',
+              tealSoft: '#CCFBF1',
+              amber: '#D97706',
+              amberSoft: '#FEF3C7',
+              ink: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      background-image: radial-gradient(#CBD5E1 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0F766E;
+      border-radius: 9999px;
+    }
+
+    /* Interactive Flip Card for Pemantik */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Node Pulse Animation for Diagram */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(0.85); opacity: 0; }
+    }
+    .node-pulse {
+      animation: pulseRing 2.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+      transform-origin: center;
+    }
+
+    /* Flow Dash Animation */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .flow-line {
+      stroke-dasharray: 6, 6;
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .print-only { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- Toast / Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Welcome and learner identity gate -->
+  <section id="welcome-screen" class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#FAF8F5] p-4 sm:p-8 no-print" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl md:grid-cols-[1.05fr_0.95fr]">
+      <div class="relative flex min-h-64 flex-col justify-between overflow-hidden bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-800 p-7 text-white sm:p-10">
+        <svg class="absolute -right-20 -top-20 h-80 w-80 opacity-20" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+          <circle cx="160" cy="160" r="58" stroke="white" stroke-width="2" />
+          <circle cx="160" cy="160" r="100" stroke="white" stroke-width="2" stroke-dasharray="6 5" />
+          <circle cx="160" cy="160" r="145" stroke="white" stroke-width="2" />
+        </svg>
+        <div class="relative">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400 text-emerald-950 shadow-lg">
+            <i data-lucide="compass" class="h-6 w-6"></i>
+          </div>
+          <p class="mb-3 text-xs font-bold uppercase tracking-widest text-amber-200">GeoModul Interaktif • Fase F</p>
+          <h1 id="welcome-title" class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Selamat datang di bahan ajar Geografi</h1>
+          <p id="welcome-module-title" class="mt-4 max-w-md text-sm leading-relaxed text-emerald-100">Konsep Dasar Wilayah dan Perwilayahan</p>
+        </div>
+        <p class="relative mt-8 text-xs text-emerald-200">SMAN 1 Kecamatan Guguak • Kabupaten Lima Puluh Kota</p>
+      </div>
+
+      <form class="flex flex-col justify-center p-7 sm:p-10" onsubmit="beginModule(event)">
+        <div class="mb-7">
+          <p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700">Identitas Peserta Didik</p>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Siapa yang akan belajar?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Isi identitas terlebih dahulu untuk memulai bahan ajar dan melengkapi rekap hasil belajar.</p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label for="welcome-student-name" class="mb-1.5 block text-sm font-semibold text-slate-700">Nama lengkap</label>
+            <input id="welcome-student-name" type="text" autocomplete="name" maxlength="100" required placeholder="Masukkan nama lengkap" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/20">
+          </div>
+          <div>
+            <label for="welcome-student-class" class="mb-1.5 block text-sm font-semibold text-slate-700">Kelas</label>
+            <input id="welcome-student-class" type="text" autocomplete="off" maxlength="40" required value="XII Fase F" placeholder="Contoh: XII Fase F" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/20">
+          </div>
+        </div>
+
+        <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
+          <span>Mulai Bahan Ajar</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">GeoModul Interaktif</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Fase F • XII</span>
+          </div>
+          <p id="nav-school-subtitle" class="text-xs text-slate-500 truncate max-w-[180px] sm:max-w-xs">SMAN 1 Kecamatan Guguak</p>
+        </div>
+      </div>
+
+      <!-- Progress Indicator (Desktop) -->
+      <div class="hidden md:flex items-center gap-3 bg-stone-100 px-3.5 py-1.5 rounded-full border border-stone-200">
+        <span class="text-xs font-medium text-slate-600">Progres Belajar:</span>
+        <div class="w-28 h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-emerald-800">25%</span>
+      </div>
+
+      <!-- Mode Switcher / Admin Access -->
+      <div class="flex items-center gap-2">
+        <button onclick="changeStudentIdentity()" aria-label="Ganti identitas peserta didik" title="Ganti identitas" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-slate-600 transition hover:bg-stone-100">
+          <i data-lucide="user-round-pen" class="h-4 w-4"></i>
+        </button>
+        <button id="btn-admin-toggle" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span id="admin-btn-label">Panel Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== STUDENT VIEW ==================== -->
+    <div id="student-view" class="grid grid-cols-1 lg:grid-cols-[15rem_minmax(0,1fr)] items-start gap-6 lg:gap-8">
+      <figure class="col-span-full overflow-hidden rounded-3xl border border-stone-200 bg-sky-50 shadow-sm">
+        <img src="aset/WILAYAH.png" alt="Ilustrasi wilayah yang menampilkan pesisir, lahan pertanian, sungai, perbukitan, dan pegunungan" fetchpriority="high" class="aspect-video w-full object-cover object-center">
+      </figure>
+
+      <aside class="order-first rounded-3xl border border-stone-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+        <h2 class="mb-3 flex items-center gap-2 font-display text-base font-bold text-slate-900">
+          <i data-lucide="list" class="h-4 w-4 text-emerald-700"></i>
+          Daftar Isi
+        </h2>
+        <nav aria-label="Daftar isi bahan ajar" class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+          <a href="#bagian-cp-tp" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">1. CP, TP, ATP & IKTP</a>
+          <a href="#bagian-topik-materi" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">2. Topik Materi</a>
+          <a href="#bagian-materi" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">3. Uraian Materi</a>
+          <a href="#bagian-glosarium" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">4. Glosarium</a>
+          <a href="#bagian-simpulan" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">5. Simpulan</a>
+          <a href="#bagian-latihan-pg" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">6. Latihan Pilihan Ganda</a>
+          <a href="#bagian-kasus-lokal" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">7. Latihan Kasus Lokal</a>
+          <a href="#bagian-kunci-pembahasan" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">8. Kunci & Pembahasan</a>
+          <a href="#bagian-pustaka" class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">9. Daftar Pustaka</a>
+        </nav>
+      </aside>
+
+      <div id="student-content" class="min-w-0 space-y-8">
+
+      <!-- TAB 1: BERANDA & IDENTITAS MODUL -->
+      <section id="tab-beranda" class="tab-content space-y-8">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-800 text-white p-6 sm:p-10 shadow-xl border border-emerald-700">
+          <!-- Decorative Topographic SVG Pattern -->
+          <svg class="absolute right-0 top-0 h-full w-1/2 opacity-15 pointer-events-none" viewBox="0 0 400 400" fill="none">
+            <circle cx="300" cy="150" r="60" stroke="white" stroke-width="2" />
+            <circle cx="300" cy="150" r="110" stroke="white" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="300" cy="150" r="165" stroke="white" stroke-width="2" />
+            <circle cx="300" cy="150" r="220" stroke="white" stroke-width="1.5" stroke-dasharray="10 6"/>
+            <path d="M50 380 Q 180 250 380 320" stroke="#FBBF24" stroke-width="3" fill="none"/>
+          </svg>
+
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold text-amber-200">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span id="hero-tahun">Tahun Ajaran 2026/2027</span>
+              <span>•</span>
+              <span id="hero-fase">SMA/MA Kelas XII / Fase F</span>
+            </div>
+
+            <h1 id="hero-title" class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Konsep Dasar Wilayah dan Perwilayahan
+            </h1>
+
+            <p id="hero-desc" class="text-emerald-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Bahan ajar interaktif Geografi berbasis <em>Problem Based Learning (PBL)</em> dan pendekatan <em>Deep Learning</em> dengan studi kasus lokal Kecamatan Guguak, Kabupaten Lima Puluh Kota.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+              <div class="flex items-center gap-2.5 bg-emerald-950/50 px-4 py-2.5 rounded-2xl border border-emerald-700/60">
+                <div class="w-8 h-8 rounded-full bg-amber-400 text-emerald-950 font-bold flex items-center justify-center">GR</div>
+                <div>
+                  <p class="text-emerald-300 text-[11px] uppercase tracking-wider">Disusun Oleh</p>
+                  <p id="hero-author" class="font-semibold text-white">Gita Cahya Ramadhani</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 bg-emerald-950/50 px-4 py-2.5 rounded-2xl border border-emerald-700/60">
+                <i data-lucide="building-2" class="w-5 h-5 text-amber-300"></i>
+                <div>
+                  <p class="text-emerald-300 text-[11px] uppercase tracking-wider">Satuan Pendidikan</p>
+                  <p id="hero-school" class="font-semibold text-white">SMAN 1 Kecamatan Guguak</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-wrap gap-3">
+              <button onclick="switchTab('materi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition-all">
+                <span>Mulai Eksplorasi Materi</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="switchTab('evaluasi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition-all">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Langsung ke Kuis & Studi Kasus</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informasi Umum & Capaian Pembelajaran Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Informasi Umum Card -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200/90 space-y-4">
+            <div class="flex items-center gap-2.5 text-emerald-800">
+              <div class="p-2 rounded-xl bg-emerald-50"><i data-lucide="info" class="w-5 h-5"></i></div>
+              <h2 class="font-display font-bold text-lg">A. Informasi Umum</h2>
+            </div>
+            <div id="info-umum-list" class="divide-y divide-stone-100 text-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Capaian Pembelajaran -->
+          <div>
+            <div id="bagian-cp-tp" class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200/90 space-y-3 scroll-mt-24">
+              <div class="flex items-center gap-2.5 text-teal-800">
+                <div class="p-2 rounded-xl bg-teal-50"><i data-lucide="target" class="w-5 h-5"></i></div>
+                <h2 class="font-display font-bold text-lg">1. Capaian Pembelajaran (Fase F)</h2>
+              </div>
+              <p id="cp-text" class="text-sm sm:text-base text-slate-700 leading-relaxed bg-teal-50/40 p-4 rounded-2xl border border-teal-100">
+                <!-- Populated by JS -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tujuan Pembelajaran, ATP, dan Indikator -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/90 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Peta Perjalanan Belajar</span>
+              <h2 class="font-display font-bold text-xl text-slate-900">1. Tujuan Pembelajaran, ATP & Indikator Ketercapaian Tujuan Pembelajaran (IKTP)</h2>
+            </div>
+            <span class="text-xs bg-stone-100 text-slate-600 px-3 py-1.5 rounded-full font-medium">5 Tahapan Terintegrasi</span>
+          </div>
+
+          <div id="tp-atp-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <section id="bagian-topik-materi" class="scroll-mt-24 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-6 border-l-4 border-amber-500 pl-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Peta Materi</span>
+            <h2 class="font-display text-xl font-bold text-slate-900">2. Topik Materi</h2>
+          </div>
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <section class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5">
+              <h3 class="mb-3 font-display font-bold text-emerald-900">Konsep Dasar Wilayah</h3>
+              <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                <li>Pengertian wilayah menurut para ahli (A.J. Herbertson, Richard Hartshorne, Rustiadi dkk.) dan peraturan (UU No. 26 Tahun 2007 tentang Penataan Ruang).</li>
+                <li>Unsur pembentuk wilayah.</li>
+                <li>Jenis wilayah: wilayah formal (<em>uniform region</em>), wilayah fungsional (<em>nodal region</em>, termasuk konsep <em>node</em> dan <em>hinterland</em>), serta wilayah vernakular (<em>perceptual region</em>).</li>
+                <li>Perbandingan karakteristik wilayah formal dan wilayah fungsional.</li>
+              </ul>
+            </section>
+            <section class="rounded-2xl border border-teal-100 bg-teal-50/50 p-5">
+              <h3 class="mb-3 font-display font-bold text-teal-900">Konsep Perwilayahan / Regionalisasi</h3>
+              <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                <li>Pengertian regionalisasi menurut ahli (Bintarto, Surastopo Hadisumarno).</li>
+                <li>Hakikat dan tujuan perwilayahan.</li>
+                <li>Metode perwilayahan: generalisasi wilayah dan klasifikasi wilayah (pendekatan kuantitatif dan kualitatif).</li>
+              </ul>
+            </section>
+            <section class="rounded-2xl border border-amber-100 bg-amber-50/50 p-5">
+              <h3 class="mb-3 font-display font-bold text-amber-900">Penentuan Batas Wilayah</h3>
+              <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                <li>Jenis batas wilayah: batas alamiah, batas buatan/administratif, dan batas sosial.</li>
+                <li>Teknik delineasi wilayah pada peta.</li>
+              </ul>
+            </section>
+            <section class="rounded-2xl border border-sky-100 bg-sky-50/50 p-5">
+              <h3 class="mb-3 font-display font-bold text-sky-900">Perwilayahan dan Tata Ruang</h3>
+              <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                <li>Manfaat perwilayahan (tata ruang/RTRW, ekonomi dan infrastruktur, mitigasi bencana, serta pelayanan publik).</li>
+                <li>Rencana Tata Ruang Wilayah (RTRW).</li>
+                <li>Kajian dan studi kasus lokal di Kecamatan Guguak dan Kabupaten Lima Puluh Kota, seperti Pasar Dangung-Dangung, nagari sekitar, serta dinamika alih fungsi lahan.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- Pertanyaan Pemantik -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/90 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 rounded-2xl bg-amber-100 text-amber-800"><i data-lucide="message-circle-question" class="w-5 h-5"></i></div>
+            <div>
+              <h2 class="font-display font-bold text-xl text-slate-900">Pertanyaan Pemantik</h2>
+              <p class="text-xs text-slate-500">Pilih kartu untuk melihat jawaban singkat sebelum mempelajari materi.</p>
+            </div>
+          </div>
+          <div id="pemantik-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: EKSPLORASI MATERI INTERAKTIF -->
+      <section id="tab-materi" class="tab-content space-y-8 scroll-mt-24">
+        <div id="bagian-materi" class="rounded-3xl border border-emerald-100 bg-emerald-50/70 px-6 py-4 scroll-mt-24">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Bagian 3</span>
+          <h2 class="font-display text-xl font-bold text-slate-900">3. Uraian Materi</h2>
+        </div>
+        <!-- Sub-navigation pills for Materi -->
+        <div class="hidden bg-white p-2 rounded-2xl shadow-sm border border-stone-200 flex flex-wrap gap-2">
+          <button onclick="switchMateriSub('topik1')" data-sub="topik1" class="materi-sub-btn active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white transition-all">
+            Topik 1: Konsep Dasar Wilayah
+          </button>
+          <button onclick="switchMateriSub('topik2')" data-sub="topik2" class="materi-sub-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-stone-100 transition-all">
+            Topik 2: Perwilayahan (Regionalisasi)
+          </button>
+          <button onclick="switchMateriSub('topik3')" data-sub="topik3" class="materi-sub-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-stone-100 transition-all">
+            Topik 3: Delineasi Batas & Manfaat RTRW
+          </button>
+        </div>
+
+        <!-- TOPIK 1: KONSEP DASAR WILAYAH -->
+        <div id="sub-topik1" class="materi-sub-content space-y-8">
+          <!-- Pengertian Wilayah -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-5">
+            <div class="border-l-4 border-emerald-600 pl-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Uraian Materi • Bagian 1</span>
+              <h2 class="font-display font-bold text-2xl text-slate-900">Pengertian Wilayah Menurut Para Ahli & Peraturan</h2>
+              <p id="wilayah-intro-text" class="text-sm text-slate-600 mt-1">
+                Wilayah adalah bagian permukaan bumi berciri khas dalam aspek fisik dan sosial-budaya-ekonomi.
+              </p>
+            </div>
+
+            <div id="definisi-ahli-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 3 Klasifikasi Jenis Wilayah (Formal, Fungsional, Vernakular) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Wilayah Formal -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-200 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Uniform Region</span>
+                  <i data-lucide="layers" class="w-5 h-5 text-emerald-600"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900">2. Wilayah Formal</h3>
+                <p id="formal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+              <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-100">
+                <p class="text-xs font-bold text-emerald-900 uppercase mb-2">Contoh di Sumatera Barat & Lokal:</p>
+                <div id="formal-examples" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Wilayah Fungsional -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-200 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Nodal Region</span>
+                  <i data-lucide="share-2" class="w-5 h-5 text-teal-600"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900">3. Wilayah Fungsional</h3>
+                <p id="fungsional-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+              <div class="bg-teal-50/70 rounded-2xl p-4 border border-teal-100">
+                <p class="text-xs font-bold text-teal-900 uppercase mb-2">Contoh Simpul (Node) & Hinterland:</p>
+                <div id="fungsional-examples" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Wilayah Vernakular -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-amber-200 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Perceptual Region</span>
+                  <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-600"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900">4. Wilayah Vernakular</h3>
+                <p id="vernakular-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+              <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-100">
+                <p class="text-xs font-bold text-amber-900 uppercase mb-2">Contoh Identitas Kultural:</p>
+                <div id="vernakular-examples" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi Visual Interaktif Node & Hinterland -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Visualisasi Interaktif Wilayah Fungsional</span>
+                <h3 class="font-display font-bold text-xl text-slate-900">Simulasi Interaksi Pusat (Node) & Wilayah Penyangga (Hinterland)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">Pilih model studi kasus untuk melihat arus interaksi pangan, tenaga kerja, dan jasa.</p>
+              </div>
+              <div class="flex gap-2 bg-stone-100 p-1.5 rounded-2xl self-start">
+                <button onclick="setNodeModel('guguak')" id="btn-node-guguak" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow-sm transition-all">
+                  Pasar Dangung-Dangung (Lokal)
+                </button>
+                <button onclick="setNodeModel('jabodetabek')" id="btn-node-jabodetabek" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-stone-200 transition-all">
+                  Jabodetabek (Nasional)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center bg-stone-50 rounded-2xl p-4 sm:p-6 border border-stone-200/80">
+              <!-- Interactive SVG Map Diagram -->
+              <div class="lg:col-span-2 flex justify-center">
+                <svg id="node-svg" viewBox="0 0 560 320" class="w-full max-w-xl h-auto bg-white rounded-2xl border border-stone-200 shadow-inner">
+                  <!-- Dynamic SVG content injected by JS -->
+                </svg>
+              </div>
+              <!-- Info Panel -->
+              <div id="node-info-panel" class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Perbandingan Wilayah Formal vs Fungsional -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-4">
+            <h3 class="font-display font-bold text-xl text-slate-900">Tabel Perbandingan Wilayah Formal dan Fungsional</h3>
+            <div class="overflow-x-auto rounded-2xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-emerald-900 text-white">
+                    <th class="p-4 font-bold">Aspek Pembeda</th>
+                    <th class="p-4 font-bold">Wilayah Formal (Uniform)</th>
+                    <th class="p-4 font-bold">Wilayah Fungsional (Nodal)</th>
+                  </tr>
+                </thead>
+                <tbody id="perbandingan-tbody" class="divide-y divide-stone-200">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIK 2: PERWILAYAHAN (REGIONALISASI) -->
+        <div id="sub-topik2" class="materi-sub-content space-y-8">
+          <!-- Pengertian Regionalisasi -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-5">
+            <div class="border-l-4 border-teal-600 pl-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Uraian Materi • Bagian 2</span>
+              <h2 class="font-display font-bold text-2xl text-slate-900">Perwilayahan (Regionalisasi)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-teal-50/60 p-5 rounded-2xl border border-teal-200/80 space-y-2">
+                <span class="text-xs font-bold uppercase text-teal-800">Menurut Bintarto</span>
+                <p id="reg-bintarto" class="text-sm text-slate-800 leading-relaxed"></p>
+              </div>
+              <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200/80 space-y-2">
+                <span class="text-xs font-bold uppercase text-emerald-800">Menurut Surastopo Hadisumarno</span>
+                <p id="reg-surastopo" class="text-sm text-slate-800 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- 4 Tujuan Perwilayahan -->
+            <div class="pt-2 space-y-3">
+              <h3 class="font-display font-bold text-lg text-slate-900">4 Tujuan Utama Perwilayahan</h3>
+              <div id="tujuan-regionalisasi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi Interaktif Metode Generalisasi & Klasifikasi -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Simulasi Generalisasi Wilayah -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-emerald-700 uppercase">Metode 1</span>
+                  <h3 class="font-display font-bold text-xl text-slate-900">Generalisasi Wilayah</h3>
+                </div>
+                <button onclick="toggleGeneralisasi()" id="btn-toggle-gen" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all">
+                  Sederhanakan Zona Lahan
+                </button>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                <strong>Generalisasi wilayah</strong> adalah menyederhanakan unsur keruangan yang kompleks dan menonjolkan ciri utamanya (misalnya menjadi Hutan Lindung, Pertanian, dan Permukiman).
+              </p>
+
+              <!-- Interactive Grid Map Simulation -->
+              <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span id="gen-status-label" class="font-bold text-slate-700">Tampilan: Data Lahan Detail (Kompleks)</span>
+                  <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-700 inline-block"></span> Hutan</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-300 inline-block"></span> Pertanian</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-orange-400 inline-block"></span> Permukiman</span>
+                  </div>
+                </div>
+                <div id="generalisasi-grid" class="grid grid-cols-6 gap-1.5 p-2 bg-white rounded-xl border border-stone-200">
+                  <!-- 36 cells generated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Metode Klasifikasi Wilayah -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-4 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div>
+                  <span class="text-xs font-bold text-teal-700 uppercase">Metode 2</span>
+                  <h3 class="font-display font-bold text-xl text-slate-900">Klasifikasi Wilayah</h3>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Mengelompokkan wilayah berdasarkan persamaan dan perbedaan karakteristik melalui dua pendekatan:
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2">
+                    <div class="flex items-center gap-2 text-teal-900 font-bold text-sm">
+                      <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                      <span>Pendekatan Kuantitatif</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                      Pengelompokan berdasarkan <strong>data angka / statistik</strong> terukur.
+                    </p>
+                    <div class="bg-white px-3 py-2 rounded-xl text-xs font-medium text-teal-800 border border-teal-100">
+                      Contoh: Kepadatan penduduk (jiwa/km²), curah hujan (mm), pendapatan per kapita.
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                    <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                      <i data-lucide="leaf" class="w-4 h-4"></i>
+                      <span>Pendekatan Kualitatif</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                      Pengelompokan berdasarkan <strong>sifat atau karakteristik</strong> deskriptif.
+                    </p>
+                    <div class="bg-white px-3 py-2 rounded-xl text-xs font-medium text-amber-800 border border-amber-100">
+                      Contoh: Tingkat kesuburan tanah (subur, sedang, tandus), jenis bentuk lahan.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Interactive Classifier -->
+              <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-2.5">
+                <p class="text-xs font-bold text-slate-700">Uji Pemahaman Cepat: Klasifikasi Kepadatan Penduduk Nagari</p>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="text-xs text-slate-600">Masukkan Kepadatan (jiwa/km²):</label>
+                  <input type="number" id="input-kepadatan" value="450" oninput="classifyDensity()" class="w-28 px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <span id="hasil-klasifikasi" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">
+                    Kepadatan Sedang (Pendekatan Kuantitatif)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOPIK 3: PENENTUAN BATAS WILAYAH & MANFAAT -->
+        <div id="sub-topik3" class="materi-sub-content space-y-8">
+          <!-- Pengertian Regionalisasi -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-5">
+            <div class="border-l-4 border-amber-500 pl-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Uraian Materi • Bagian 3</span>
+              <h2 class="font-display font-bold text-2xl text-slate-900">Penentuan Batas Wilayah (Delineasi)</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Penentuan batas wilayah (delineasi) dilakukan dengan memperhatikan kenampakan alam, unsur buatan/administratif, serta kondisi sosial masyarakat.
+              </p>
+            </div>
+
+            <div id="batas-wilayah-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Manfaat Perwilayahan & RTRW -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tata Ruang & Pembangunan</span>
+              <h2 class="font-display font-bold text-2xl text-slate-900">Manfaat Perwilayahan dalam Pembangunan & RTRW</h2>
+            </div>
+
+            <div id="manfaat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GLOSARIUM, SIMPULAN & DAFTAR PUSTAKA -->
+      <section id="tab-glosarium" class="tab-content space-y-8">
+        <!-- Glosarium with Live Search -->
+        <div id="bagian-glosarium" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6 scroll-mt-24">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Kamus Istilah Geografi</span>
+              <h2 class="font-display font-bold text-2xl text-slate-900">4. Glosarium Kewilayahan</h2>
+            </div>
+            <div class="relative w-full md:w-80">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="glosarium-search" oninput="renderGlosarium()" placeholder="Cari istilah (misal: Hinterland, RTRW)..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-stone-50">
+            </div>
+          </div>
+
+          <div id="glosarium-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Simpulan -->
+        <div id="bagian-simpulan" class="bg-gradient-to-br from-emerald-900 to-teal-800 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-4 scroll-mt-24">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-2xl bg-white/15"><i data-lucide="bookmark-check" class="w-6 h-6 text-amber-300"></i></div>
+              <h2 class="font-display font-bold text-xl">5. Simpulan Materi</h2>
+            </div>
+            <p id="simpulan-text" class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+              <!-- Populated by JS -->
+            </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: EVALUASI (PILIHAN GANDA & STUDI KASUS) -->
+      <section id="tab-evaluasi" class="tab-content space-y-8">
+        <!-- Score Summary Banner -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Evaluasi Pembelajaran Fase F</span>
+            <h2 class="font-display font-bold text-2xl text-slate-900">Latihan Pilihan Ganda & Studi Kasus Lokal</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Pedoman Penilaian: Pilihan Ganda (Maks. 40 Poin) + Studi Kasus (Maks. 60 Poin) = Total 100 Poin.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <p class="text-[11px] font-semibold text-emerald-700">Skor PG</p>
+              <p id="score-pg-display" class="font-display font-extrabold text-lg text-emerald-900">0 / 40</p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-teal-50 border border-teal-200 text-center">
+              <p class="text-[11px] font-semibold text-teal-700">Skor Kasus</p>
+              <p id="score-kasus-display" class="font-display font-extrabold text-lg text-teal-900">0 / 60</p>
+            </div>
+            <div class="px-5 py-2.5 rounded-2xl bg-amber-400 text-emerald-950 text-center shadow-sm">
+              <p class="text-[11px] font-bold uppercase">Nilai Akhir</p>
+              <p id="score-total-display" class="font-display font-extrabold text-xl">0 / 100</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identitas Siswa untuk Rekap -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap Peserta Didik</label>
+            <input type="text" id="student-name-input" placeholder="Ketik nama lengkapmu sebelum mencetak hasil..." class="w-full px-4 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <div class="sm:w-48">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Kelas</label>
+            <input type="text" id="student-class-input" value="XII Fase F" class="w-full px-4 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <div class="sm:self-end">
+            <button onclick="window.print()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak Rekap Nilai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAGIAN 1: PILIHAN GANDA -->
+        <div id="bagian-latihan-pg" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
+            <div>
+              <h3 class="font-display font-bold text-xl text-slate-900">6. Latihan Soal Pilihan Ganda (10 Soal)</h3>
+              <p class="text-xs text-slate-500">Pilihlah satu jawaban paling tepat (A–E). Setiap jawaban benar bernilai 4 poin.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-slate-600 hover:bg-stone-100 text-xs font-bold">
+                Reset Jawaban
+              </button>
+              <button onclick="submitQuiz()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">
+                Periksa & Lihat Pembahasan
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-questions-container" class="space-y-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- BAGIAN 2: STUDI KASUS LOKAL -->
+        <div id="bagian-kasus-lokal" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6 scroll-mt-24">
+          <div class="border-l-4 border-teal-600 pl-4 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">7. Latihan Kasus Lokal</span>
+            <h3 id="kasus-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+              Dinamika Wilayah Formal dan Fungsional di Kecamatan Guguak, Kabupaten Lima Puluh Kota
+            </h3>
+          </div>
+
+          <!-- Narasi Studi Kasus -->
+          <div class="bg-gradient-to-br from-teal-50/80 to-emerald-50/50 rounded-2xl p-5 sm:p-6 border border-teal-200/80 space-y-3">
+            <div class="flex items-center gap-2 text-teal-900 font-bold text-sm">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-700"></i>
+              <span>Wacana Kontekstual Wilayah Lokal</span>
+            </div>
+            <p id="kasus-narasi" class="text-sm sm:text-base text-slate-800 leading-relaxed text-justify">
+              <!-- Populated by JS -->
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-teal-800 border border-teal-200">Konsep Wajib: Wilayah Formal</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-teal-800 border border-teal-200">Wilayah Fungsional</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-teal-800 border border-teal-200">Node & Hinterland</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-teal-800 border border-teal-200">Tata Ruang (RTRW)</span>
+            </div>
+          </div>
+
+          <!-- 4 Pertanyaan Studi Kasus + Self-Assessment Rubric -->
+          <div id="kasus-questions-container" class="space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 3: KUNCI DAN PEMBAHASAN -->
+      <section id="bagian-kunci-pembahasan" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6 scroll-mt-24">
+        <div class="border-l-4 border-amber-500 pl-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">8. Kunci & Pembahasan</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900">Pembahasan Pilihan Ganda dan Studi Kasus</h3>
+        </div>
+        <div id="kunci-pg-list" class="space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900">1. Kunci Jawaban Pilihan Ganda</h3>
+          <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+            <li><strong>B</strong> — Wilayah merupakan ruang permukaan bumi dengan karakteristik tertentu.</li>
+            <li><strong>C</strong> — Wilayah formal ditandai oleh keseragaman karakteristik.</li>
+            <li><strong>B</strong> — Wilayah formal terbentuk berdasarkan kesamaan karakteristik.</li>
+            <li><strong>C</strong> — Wilayah formal menekankan keseragaman; fungsional menekankan interaksi.</li>
+            <li><strong>C</strong> — Hinterland adalah wilayah belakang pemasok pangan dan tenaga kerja.</li>
+            <li><strong>B</strong> — Regionalisasi mengelompokkan wilayah berdasarkan persamaan tertentu.</li>
+            <li><strong>C</strong> — Generalisasi menyederhanakan unsur keruangan untuk analisis.</li>
+            <li><strong>B</strong> — Klasifikasi mengelompokkan wilayah berdasarkan kriteria tertentu.</li>
+            <li><strong>C</strong> — Perwilayahan membantu menentukan prioritas pembangunan.</li>
+            <li><strong>B</strong> — RTRW menjaga keseimbangan pemanfaatan ruang.</li>
+          </ol>
+        </div>
+        <div id="kunci-kasus-list" class="space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900">2. Pedoman Jawaban Studi Kasus</h3>
+          <ol class="list-decimal space-y-4 pl-5 text-sm leading-relaxed text-slate-700">
+            <li>
+              <strong>Wilayah formal dan fungsional</strong>
+              <p>Wilayah formalnya berupa dataran tinggi subur, perbukitan, dan kawasan pertanian. Wilayah fungsionalnya berpusat pada Pasar Dangung-Dangung yang melayani nagari sekitar.</p>
+            </li>
+            <li>
+              <strong>Node dan hinterland</strong>
+              <p>Pasar Dangung-Dangung berperan sebagai node atau pusat kegiatan. Nagari sekitar menjadi hinterland yang memasok hasil pertanian, tenaga kerja, serta menerima layanan perdagangan dan jasa.</p>
+            </li>
+            <li>
+              <strong>Dampak alih fungsi lahan</strong>
+              <p>Pertumbuhan permukiman dan jasa dapat membuka lapangan kerja dan meningkatkan ekonomi, tetapi berisiko mengurangi lahan pertanian, mengganggu lingkungan, dan meningkatkan tekanan pada jalan serta layanan publik.</p>
+            </li>
+            <li>
+              <strong>Strategi berbasis RTRW</strong>
+              <p>Menetapkan zonasi yang jelas, melindungi lahan pertanian pangan berkelanjutan, mengarahkan permukiman pada lokasi sesuai daya dukung, memperkuat infrastruktur, dan melibatkan masyarakat dalam pengawasan.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="bagian-pustaka" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-4 scroll-mt-24">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-2xl bg-amber-100 text-amber-800"><i data-lucide="library" class="w-6 h-6"></i></div>
+          <h2 class="font-display font-bold text-xl text-slate-900">9. Daftar Pustaka</h2>
+        </div>
+        <ul id="pustaka-list" class="space-y-2.5 text-sm text-slate-700">
+          <!-- Populated by JS -->
+        </ul>
+      </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL VIEW ==================== -->
+    <div id="admin-view" class="hidden space-y-6 no-print">
+      <!-- Admin Header Banner -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-slate-700">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span>MODE PENGELOLA / GURU (ADMIN PANEL)</span>
+          </div>
+          <h1 class="font-display font-bold text-2xl sm:text-3xl">Editor Konten Bahan Ajar Geografi</h1>
+          <p class="text-slate-300 text-xs sm:text-sm">Ubah identitas modul, uraian materi, glosarium, bank soal PG, maupun studi kasus. Perubahan tersimpan otomatis dan langsung diterapkan ke tampilan siswa.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportDataJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>Import JSON</span>
+            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+          </label>
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Reset Default</span>
+          </button>
+          <button onclick="exitAdminMode()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-md">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>Lihat Hasil di Mode Siswa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="bg-white p-2 rounded-2xl shadow-sm border border-stone-200 flex flex-wrap gap-2">
+        <button onclick="switchAdminSub('identitas')" data-admsub="identitas" class="admin-sub-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white">
+          1. Identitas, CP, TP & Pemantik
+        </button>
+        <button onclick="switchAdminSub('materi')" data-admsub="materi" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-stone-100">
+          2. Uraian Materi & Glosarium
+        </button>
+        <button onclick="switchAdminSub('soal')" data-admsub="soal" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-stone-100">
+          3. Bank Soal PG & Studi Kasus
+        </button>
+      </div>
+
+      <!-- ADMIN SECTION 1: IDENTITAS, CP, TP, PEMANTIK -->
+      <div id="admsub-identitas" class="admin-sub-content bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+        <h2 class="font-display font-bold text-xl text-slate-900 border-b border-stone-100 pb-3">Edit Identitas Modul & Perangkat Pembelajaran</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Utama Bahan Ajar</label>
+            <input type="text" id="adm-title" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penyusun</label>
+            <input type="text" id="adm-author" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Satuan Pendidikan</label>
+            <input type="text" id="adm-school" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Fase / Kelas & Tahun Ajaran</label>
+            <input type="text" id="adm-fase" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Waktu</label>
+            <input type="text" id="adm-alokasi" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Model & Pendekatan Pembelajaran</label>
+            <input type="text" id="adm-model" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Capaian Pembelajaran (Fase F)</label>
+            <textarea id="adm-cp" rows="3" oninput="saveAdminGeneral()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-stone-100">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900">Pertanyaan Pemantik</h3>
+            <button onclick="addPemantikAdmin()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">+ Tambah Pertanyaan</button>
+          </div>
+          <div id="adm-pemantik-list" class="space-y-3"></div>
+        </div>
+
+      </div>
+
+      <!-- ADMIN SECTION 2: URAIAN MATERI & GLOSARIUM -->
+      <div id="admsub-materi" class="admin-sub-content hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+        <h2 class="font-display font-bold text-xl text-slate-900 border-b border-stone-100 pb-3">Edit Uraian Materi & Glosarium</h2>
+
+        <!-- Definisi Ahli -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900">Pengertian Wilayah Menurut Tokoh / Peraturan</h3>
+            <button onclick="addTokohAdmin()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">+ Tambah Tokoh</button>
+          </div>
+          <div id="adm-tokoh-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Jenis Wilayah -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+            <label class="block text-xs font-bold text-emerald-800">Deskripsi Wilayah Formal</label>
+            <textarea id="adm-formal-desc" rows="3" oninput="saveAdminMateriText()" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs"></textarea>
+            <label class="block text-xs font-bold text-emerald-800">Contoh (pisahkan dengan koma)</label>
+            <input type="text" id="adm-formal-ex" oninput="saveAdminMateriText()" class="w-full p-2 rounded-xl border border-stone-300 text-xs">
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+            <label class="block text-xs font-bold text-teal-800">Deskripsi Wilayah Fungsional</label>
+            <textarea id="adm-fungsional-desc" rows="3" oninput="saveAdminMateriText()" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs"></textarea>
+            <label class="block text-xs font-bold text-teal-800">Contoh (pisahkan dengan koma)</label>
+            <input type="text" id="adm-fungsional-ex" oninput="saveAdminMateriText()" class="w-full p-2 rounded-xl border border-stone-300 text-xs">
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+            <label class="block text-xs font-bold text-amber-800">Deskripsi Wilayah Vernakular</label>
+            <textarea id="adm-vernakular-desc" rows="3" oninput="saveAdminMateriText()" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs"></textarea>
+            <label class="block text-xs font-bold text-amber-800">Contoh (pisahkan dengan koma)</label>
+            <input type="text" id="adm-vernakular-ex" oninput="saveAdminMateriText()" class="w-full p-2 rounded-xl border border-stone-300 text-xs">
+          </div>
+        </div>
+
+        <!-- Edit Glosarium -->
+        <div class="space-y-3 pt-4 border-t border-stone-100">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900">Daftar Istilah Glosarium</h3>
+            <button onclick="addGlosariumAdmin()" class="px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold">+ Tambah Istilah</button>
+          </div>
+          <div id="adm-glosarium-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Edit Simpulan -->
+        <div class="pt-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Simpulan Materi</label>
+          <textarea id="adm-simpulan" rows="2" oninput="saveAdminMateriText()" class="w-full p-3 rounded-xl border border-stone-300 text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- ADMIN SECTION 3: BANK SOAL PG & STUDI KASUS -->
+      <div id="admsub-soal" class="admin-sub-content hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-8">
+        <!-- Bank Soal PG -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div>
+              <h2 class="font-display font-bold text-xl text-slate-900">Edit Soal Pilihan Ganda</h2>
+              <p class="text-xs text-slate-500">Ubah pertanyaan, pilihan jawaban A–E, kunci jawaban, dan pembahasan.</p>
+            </div>
+            <button onclick="addPGQuestionAdmin()" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">+ Tambah Soal PG</button>
+          </div>
+          <div id="adm-pg-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Edit Studi Kasus -->
+        <div class="space-y-4 pt-6 border-t border-stone-200">
+          <h2 class="font-display font-bold text-xl text-slate-900">Edit Studi Kasus & Pedoman Jawaban</h2>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Studi Kasus</label>
+            <input type="text" id="adm-kasus-title" oninput="saveAdminKasus()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Narasi Wacana Studi Kasus</label>
+            <textarea id="adm-kasus-narasi" rows="4" oninput="saveAdminKasus()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+          <div id="adm-kasus-questions-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© 2026/2027 Bahan Ajar Geografi SMA/MA Kelas XII Fase F — <span id="footer-author" class="font-semibold text-slate-700">Gita Cahya Ramadhani</span></p>
+      <p>SMAN 1 Kecamatan Guguak • Kabupaten Lima Puluh Kota</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS (NO ALERT/CONFIRM) ==================== -->
+  <!-- Admin Login PIN Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-2xl bg-amber-100 text-amber-800"><i data-lucide="lock" class="w-5 h-5"></i></div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Akses Panel Admin Guru</h3>
+            <p class="text-xs text-slate-500">Masukkan PIN untuk mengedit konten modul</p>
+          </div>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-stone-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900">
+        <strong>Info Pengujian:</strong> PIN default panel admin adalah <code class="px-1.5 py-0.5 bg-white rounded font-bold border border-amber-300">1234</code>
+
+
+     
+
+     
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN Keamanan</label>
+        <input type="password" id="admin-pin-input" maxlength="8" placeholder="Masukkan PIN (1234)" onkeyup="if(event.key==='Enter') verifyAdminPin()" class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-center
+        <button onclick="confirmResetDefault()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DEFAULT DATA FROM PDF DOCUMENT ====================
+    const DEFAULT_MODULE_DATA = {
+      identitas: {
+        title: "Konsep Dasar Wilayah dan Perwilayahan",
+        author: "Gita Cahya Ramadhani",
+        school: "SMAN 1 Kecamatan Guguak",
+        fase: "Fase F / Kelas XII",
+        semester: "Ganjil / 2026-2027",
+        alokasi: "4 JP (2 Pertemuan × 2 JP, 1 JP = 45 Menit)",
+        model: "Problem Based Learning (PBL) • Deep Learning",
+        moda: "Tatap Muka • Peserta Didik Reguler (36 Orang)",
+        cp: "Pada akhir Fase F, peserta didik mampu mengidentifikasi, menganalisis, dan mengembangkan pertanyaan tentang karakteristik wilayah dengan aktivitas tertentu akibat perubahan fisik dan sosial, berupa Kewilayahan dan Pembangunan serta Kerja Sama antarwilayah; mampu mengolah informasi karakteristik wilayah, serta mampu menganalisis aktivitas tertentu akibat perubahan fisik dan sosial berdasarkan pengamatan terencana dengan memanfaatkan penggunaan peta.",
+        kompetensiAwal: "Peserta didik telah memiliki pengetahuan dasar mengenai konsep esensial geografi (lokasi, jarak, keterjangkauan, pola, morfologi, aglomerasi, nilai kegunaan, interaksi dan interdependensi, diferensiasi area, serta keterkaitan keruangan), pendekatan geografi, serta keterampilan dasar membaca dan menafsirkan peta tematik.",
+        sarana: "Bahan ajar cetak/digital, Gawai, Proyektor, LKPD, Papan tulis, Peta administrasi dan penggunaan lahan Kabupaten Lima Puluh Kota serta Provinsi Sumatera Barat.",
+        prasarana: "Salindia, Video pembelajaran tata ruang dan kewilayahan, Ruang kelas kondusif, Listrik, dan Internet."
+      },
+      tpAtp: [
+        {
+          no: 1,
+          tp: "Menjelaskan pengertian wilayah dan perwilayahan menurut para ahli.",
+          atp: "Memahami hakikat ruang geografis, konsep wilayah, dan perwilayahan.",
+          indikator: "Merumuskan definisi wilayah dan perwilayahan serta menyebutkan minimal dua pandangan ahli."
+        },
+        {
+          no: 2,
+          tp: "Membedakan karakteristik wilayah formal dan wilayah fungsional.",
+          atp: "Mengidentifikasi serta membandingkan wilayah formal dan wilayah fungsional.",
+          indikator: "Membandingkan minimal empat aspek pembeda wilayah formal dan wilayah fungsional."
+        },
+        {
+          no: 3,
+          tp: "Menguraikan metode perwilayahan melalui generalisasi dan klasifikasi wilayah.",
+          atp: "Menganalisis teknik penentuan batas wilayah atau delineasi dan metode perwilayahan.",
+          indikator: "Membedakan metode generalisasi wilayah dan klasifikasi wilayah, baik kuantitatif maupun kualitatif."
+        },
+        {
+          no: 4,
+          tp: "Menganalisis tujuan dan manfaat perwilayahan dalam perencanaan pembangunan dan penataan ruang.",
+          atp: "Mengevaluasi peran perwilayahan dan RTRW dalam pemerataan pembangunan.",
+          indikator: "Menjelaskan minimal empat manfaat perwilayahan bagi pemerataan pembangunan dan mitigasi bencana."
+        },
+        {
+          no: 5,
+          tp: "Mengidentifikasi contoh penerapan konsep wilayah dan perwilayahan di Kecamatan Guguak dan Kabupaten Lima Puluh Kota.",
+          atp: "Menerapkan analisis kewilayahan pada studi kasus lokal Kabupaten Lima Puluh Kota.",
+          indikator: "Mengidentifikasi contoh nyata wilayah formal dan fungsional di Kecamatan Guguak/Kabupaten Lima Puluh Kota."
+        }
+      ],
+      p5: [
+        { dimensi: "1. Beriman, Bertakwa kepada Tuhan YME, dan Berakhlak Mulia", desc: "Mensyukuri keragaman karakteristik wilayah ciptaan Tuhan serta menjaga kelestarian ruang hidup." },
+        { dimensi: "2. Berkebinekaan Global", desc: "Menghargai perbedaan potensi fisik maupun keragaman sosial-budaya antarwilayah." },
+        { dimensi: "3. Bergotong Royong", desc: "Bekerja sama menganalisis data kewilayahan dan berdiskusi kelompok." },
+        { dimensi: "4. Kreatif", desc: "Menyusun rancangan delineasi dan zonasi tematik." },
+        { dimensi: "5. Bernalar Kritis", desc: "Menganalisis kesenjangan dan dampak alih fungsi lahan." },
+        { dimensi: "6. Mandiri", desc: "Bertanggung jawab mengeksplorasi informasi spasial dan latihan evaluasi." }
+      ],
+      pemantik: [
+        {
+          q: "Mengapa bentang alam dan mata pencaharian Kecamatan Guguak berbeda dari pesisir Padang atau Pariaman?",
+          a: "Karena perbedaan kondisi fisik/morfologi (diferensiasi area): Guguak berada di dataran tinggi subur yang mendukung pertanian & peternakan, sedangkan Padang/Pariaman berada di pesisir pantai yang mendukung perikanan dan perdagangan pelabuhan."
+        },
+        {
+          q: "Mengapa Pasar Dangung-Dangung menjadi pusat keramaian?",
+          a: "Karena Pasar Dangung-Dangung berperan sebagai simpul (node) kegiatan ekonomi dan jasa yang dilalui jalur utama Payakumbuh–utara kabupaten, sehingga menarik arus mobilitas penduduk dari nagari-nagari hinterland di sekitarnya."
+        },
+        {
+          q: "Mengapa kabupaten/kota dibagi ke zona peruntukan ruang?",
+          a: "Untuk mencegah konflik pemanfaatan ruang, melindungi lahan pertanian pangan berkelanjutan dan kawasan lindung, serta mengarahkan pembangunan permukiman sesuai daya dukung lingkungan (RTRW)."
+        },
+        {
+          q: "Apa dampak pembangunan tanpa memperhatikan batas dan karakteristik wilayah?",
+          a: "Dapat memicu alih fungsi lahan pertanian produktif secara masif, kerusakan lingkungan, kemacetan pada koridor jalan utama, dan meningkatnya risiko bencana banjir atau longsor."
+        }
+      ],
+      materi: {
+        wilayahIntro: "Wilayah adalah bagian permukaan bumi berciri khas dalam aspek fisik dan sosial-budaya-ekonomi.",
+        tokoh: [
+          { nama: "A.J. Herbertson", definisi: "Wilayah adalah area yang memiliki karakteristik tertentu yang relatif homogen dan dapat dibedakan dari wilayah lain." },
+          { nama: "Richard Hartshorne", definisi: "Wilayah adalah ruang di permukaan bumi yang memiliki kesatuan dan identitas berdasarkan karakteristik tertentu." },
+          { nama: "Rustiadi dkk. (2009)", definisi: "Wilayah adalah ruang geografis yang memiliki keterpaduan unsur fisik, sosial, ekonomi, dan lingkungan." },
+          { nama: "UU No. 26 Tahun 2007 tentang Penataan Ruang", definisi: "Wilayah adalah ruang yang merupakan kesatuan geografis beserta segenap unsur terkait yang batas dan sistemnya ditentukan berdasarkan aspek administratif dan/atau aspek fungsional." }
+        ],
+        formalDesc: "Wilayah formal (Uniform Region) adalah wilayah yang dicirikan oleh keseragaman kriteria fisik atau sosial-ekonomi, dengan batas relatif jelas dan sifat relatif statis.",
+        formalExamples: ["Pegunungan Bukit Barisan", "DAS Sinamar", "Lembah Harau", "Iklim Tropis Basah", "Sawah Irigasi Guguak", "Perkebunan Gambir Lima Puluh Kota", "Wilayah Adat Minangkabau"],
+        fungsionalDesc: "Wilayah fungsional (Nodal Region) adalah wilayah yang terbentuk karena adanya interaksi dan arus mobilitas antarwilayah dengan suatu pusat atau node, memiliki hinterland, serta dihubungkan oleh jaringan transportasi dan komunikasi.",
+        fungsionalExamples: ["Jabodetabek (Jakarta Pusat & Bodetabek Hinterland)", "Pasar Dangung-Dangung & Nagari Sekitar", "Kawasan Perkotaan Payakumbuh"],
+        vernakularDesc: "Wilayah vernakular (Perceptual Region) dibentuk oleh persepsi atau identitas historis-kultural masyarakat tanpa batas administratif yang kaku.",
+        vernakularExamples: ["Luhak Nan Bungsu (Lima Puluh Kota)", "Ranah Minang", "Luhak Nan Tigo"],
+        perbandingan: [
+          { aspek: "Dasar pembentukan", formal: "Keseragaman karakteristik (homogenitas)", fungsional: "Hubungan fungsional & arus interaksi" },
+          { aspek: "Sifat dinamika", formal: "Relatif tetap / statis", fungsional: "Dinamis sesuai intensitas interaksi" },
+          { aspek: "Struktur ruang", formal: "Bersifat homogen (seragam)", fungsional: "Terdapat pusat (node) dan hinterland" },
+          { aspek: "Contoh", formal: "Provinsi, kabupaten, kota, sawah irigasi", fungsional: "Jabodetabek, kawasan perkotaan, wilayah Pasar Dangung-Dangung" }
+        ],
+        regBintarto: "Perwilayahan (regionalisasi) menurut Bintarto adalah pembagian wilayah berdasarkan kesamaan karakteristik tertentu untuk memudahkan pemahaman dan pengelolaan ruang.",
+        regSurastopo: "Perwilayahan (regionalisasi) menurut Surastopo Hadisumarno adalah pengelompokan wilayah berdasarkan persamaan dan perbedaan karakteristik wilayah untuk tujuan tertentu.",
+        tujuanRegionalisasi: [
+          { title: "Menyederhanakan Informasi Keruangan", desc: "Memudahkan pembacaan dan analisis fenomena geosfer yang kompleks di permukaan bumi." },
+          { title: "Memeratakan Pembangunan", desc: "Mengidentifikasi potensi dan kebutuhan tiap daerah agar pembangunan tidak terpusat di satu titik." },
+          { title: "Memudahkan Koordinasi Pembangunan", desc: "Menyelaraskan program antarinstansi dan antarwilayah administrasi yang berbatasan." },
+          { title: "Memantau Perubahan Wilayah", desc: "Mengawasi dinamika penggunaan lahan dan perkembangan sosial-ekonomi dari waktu ke waktu." }
+        ],
+        batasWilayah: [
+          { jenis: "Batas Alamiah", icon: "mountain", color: "emerald", desc: "Batas wilayah yang mengikuti kenampakan bentang alam fisik, seperti punggung pegunungan (Bukit Barisan), sungai (Batang Sinamar), danau, lembah, dan garis pantai." },
+          { jenis: "Batas Buatan / Administratif", icon: "landmark", color: "teal", desc: "Batas yang ditetapkan secara hukum atau kesepakatan pemerintahan, seperti patok batas negara, batas provinsi, batas kabupaten/kota, hingga batas nagari." },
+          { jenis: "Batas Sosial", icon: "users", color: "amber", desc: "Batas yang ditandai oleh perubahan aktivitas sosial-ekonomi dan penggunaan lahan masyarakat, seperti jaringan jalan raya, permukiman, dan area pertanian." }
+        ],
+        manfaat: [
+          { aspek: "Tata Ruang / RTRW", desc: "Untuk mengatur zonasi peruntukan lahan (lindung & budidaya) serta mencegah konflik ruang." },
+          { aspek: "Ekonomi dan Infrastruktur", desc: "Untuk menentukan pusat pertumbuhan (growth pole) dan jaringan transportasi penghubung." },
+          { aspek: "Mitigasi Bencana", desc: "Untuk memetakan zona rawan bencana, lokasi aman, dan jalur evakuasi masyarakat." },
+          { aspek: "Pelayanan Publik", desc: "Untuk pemerataan fasilitas pendidikan, kesehatan, pasar, dan pelayanan administrasi." }
+        ],
+        simpulan: "Wilayah memiliki karakteristik khas; wilayah formal terbentuk dari keseragaman dan wilayah fungsional dari interaksi berpusat pada node; regionalisasi menggunakan generalisasi dan klasifikasi; konsep ini penting untuk RTRW, pemerataan pembangunan, dan keseimbangan ekonomi-lingkungan."
+      },
+      glosarium: [
+        { term: "Delineasi Wilayah", def: "Penetapan batas suatu wilayah berdasarkan kriteria tertentu (alamiah, buatan, atau sosial)." },
+        { term: "Generalisasi Wilayah", def: "Penyederhanaan kenampakan wilayah untuk tujuan analisis pada skala tertentu." },
+        { term: "Hinterland", def: "Wilayah belakang yang terhubung dan berinteraksi sebagai pemasok pangan/tenaga kerja bagi suatu pusat kegiatan." },
+        { term: "Homogenitas", def: "Keseragaman karakteristik fisik maupun sosial-ekonomi dalam suatu wilayah." },
+        { term: "Nodal Region", def: "Wilayah fungsional yang terbentuk di sekitar suatu node (simpul) sebagai pusat kegiatan." },
+        { term: "Regionalisasi", def: "Proses pembagian atau pengelompokan wilayah berdasarkan persamaan ataupun keterkaitan karakteristik tertentu." },
+        { term: "RTRW", def: "Rencana Tata Ruang Wilayah; pedoman perencanaan pemanfaatan ruang secara terpadu dan berkelanjutan." },
+        { term: "Wilayah Formal", def: "Wilayah yang terbentuk berdasarkan keseragaman karakteristik tertentu (Uniform Region)." },
+        { term: "Wilayah Fungsional", def: "Wilayah yang terbentuk dari interaksi aktif yang berpusat pada node tertentu." }
+      ],
+      pustaka: [
+        "Bintarto dan Hadisumarno (1991), Metode Analisa Geografi.",
+        "Handoyo (2021), Geografi untuk SMA Kelas XII.",
+        "Rustiadi, Saefulhakim, dan Panuju (2009), Perencanaan dan Pengembangan Wilayah.",
+        "UU RI No. 26 Tahun 2007 tentang Penataan Ruang.",
+        "Yani dan Mawardi (2025), Panduan Mata Pelajaran Geografi: Fase F SMA/MA/Paket C."
+      ],
+      quizPG: [
+        {
+          q: "Wilayah adalah ....",
+          options: [
+            "tempat yang tidak memiliki batas yang jelas",
+            "ruang permukaan bumi yang memiliki karakteristik tertentu",
+            "daerah yang hanya ditentukan oleh pemerintah",
+            "kawasan yang tidak dipengaruhi oleh faktor alam dan manusia",
+            "ruang yang selalu bersifat permanen"
+          ],
+          answer: 1,
+          explanation: "Wilayah merupakan ruang permukaan bumi dengan karakteristik fisik maupun sosial-budaya-ekonomi tertentu yang membedakannya dari wilayah lain."
+        },
+        {
+          q: "Salah satu ciri wilayah formal adalah ....",
+          options: [
+            "terbentuk karena adanya interaksi antarwilayah",
+            "memiliki keseragaman karakteristik tertentu",
+            "batasnya selalu berubah setiap saat",
+            "terbentuk berdasarkan hubungan fungsional",
+            "tidak memiliki identitas yang jelas"
+          ],
+          answer: 1,
+          explanation: "Wilayah formal (uniform region) ditandai oleh keseragaman (homogenitas) karakteristik fisik atau sosial-ekonomi dan bersifat relatif statis."
+        },
+        {
+          q: "Berikut yang bukan merupakan contoh wilayah formal adalah ....",
+          options: [
+            "kawasan Pegunungan Bukit Barisan",
+            "wilayah metropolitan Jabodetabek",
+            "wilayah dengan iklim tropis basah",
+            "kawasan perkebunan gambir Lima Puluh Kota",
+            "wilayah sawah irigasi Guguak"
+          ],
+          answer: 1,
+          explanation: "Jabodetabek merupakan contoh wilayah fungsional (nodal region) karena terbentuk dari interaksi Jakarta sebagai pusat dengan Bogor, Depok, Tangerang, dan Bekasi sebagai hinterland."
+        },
+        {
+          q: "Perbedaan utama wilayah formal dan wilayah fungsional terletak pada ....",
+          options: [
+            "bentuk wilayahnya",
+            "jumlah penduduknya",
+            "keseragaman karakteristik dan hubungan antarwilayah",
+            "luas wilayahnya",
+            "letak astronomisnya"
+          ],
+          answer: 2,
+          explanation: "Wilayah formal menekankan pada keseragaman (homogenitas) karakteristik, sedangkan wilayah fungsional menekankan pada hubungan interaksi antara pusat (node) dan hinterland."
+        },
+        {
+          q: "Wilayah belakang yang berfungsi sebagai pemasok pangan dan tenaga kerja bagi wilayah perkotaan disebut ....",
+          options: [
+            "wilayah inti",
+            "wilayah pinggiran",
+            "wilayah hinterland",
+            "wilayah metropolit",
+            "wilayah aglomerasi"
+          ],
+          answer: 2,
+          explanation: "Hinterland adalah wilayah belakang yang terhubung dan berinteraksi dengan pusat kegiatan (node) sebagai pemasok bahan pangan, komoditas, maupun tenaga kerja."
+        },
+        {
+          q: "Regionalisasi adalah ....",
+          options: [
+            "proses pembentukan wilayah baru",
+            "pengelompokan wilayah berdasarkan persamaan tertentu",
+            "pemekaran wilayah administrasi",
+            "penetapan batas wilayah negara",
+            "pemindahan ibu kota ke wilayah lain"
+          ],
+          answer: 1,
+          explanation: "Regionalisasi (perwilayahan) adalah proses membagi atau mengelompokkan wilayah berdasarkan persamaan maupun keterkaitan karakteristik tertentu."
+        },
+        {
+          q: "Metode yang digunakan untuk menyederhanakan unsur keruangan dan menonjolkan ciri utamanya adalah ....",
+          options: [
+            "overlay",
+            "buffering",
+            "generalisasi",
+            "interpolasi",
+            "klasifikasi"
+          ],
+          answer: 2,
+          explanation: "Generalisasi wilayah menyederhanakan unsur keruangan yang detail untuk menonjolkan ciri utama pada skala analisis tertentu."
+        },
+        {
+          q: "Klasifikasi wilayah berdasarkan angka kepadatan penduduk termasuk pendekatan ....",
+          options: [
+            "kualitatif",
+            "kuantitatif",
+            "vernakular",
+            "perseptual",
+            "historis"
+          ],
+          answer: 1,
+          explanation: "Klasifikasi kuantitatif mengelompokkan wilayah berdasarkan data angka atau ukuran statistik, seperti angka kepadatan penduduk (jiwa/km²)."
+        },
+        {
+          q: "Salah satu manfaat perwilayahan bagi pembangunan daerah adalah ....",
+          options: [
+            "mengurangi potensi sumber daya",
+            "meningkatkan kesenjangan antarwilayah",
+            "memudahkan penentuan prioritas pembangunan",
+            "menghambat mobilitas penduduk",
+            "mempersempit kesempatan investasi"
+          ],
+          answer: 2,
+          explanation: "Perwilayahan membantu pemerintah menentukan skala prioritas, memeratakan pembangunan, dan mempermudah koordinasi antarwilayah."
+        },
+        {
+          q: "Tujuan penetapan zona lindung, pertanian pangan berkelanjutan, serta permukiman dalam RTRW adalah ....",
+          options: [
+            "mempercepat urbanisasi",
+            "menjaga keseimbangan pemanfaatan ruang",
+            "meningkatkan kepadatan penduduk",
+            "menghapus perbedaan fungsi wilayah",
+            "memperluas kawasan industri"
+          ],
+          answer: 1,
+          explanation: "RTRW (Rencana Tata Ruang Wilayah) bertujuan mengatur zonasi agar pemanfaatan ruang seimbang antara kepentingan ekonomi dan kelestarian lingkungan."
+        }
+      ],
+      studiKasus: {
+        title: "Dinamika Wilayah Formal dan Fungsional di Kecamatan Guguak, Kabupaten Lima Puluh Kota",
+        narasi: "Kecamatan Guguak merupakan kecamatan strategis di Kabupaten Lima Puluh Kota, Sumatera Barat. Wilayah ini dilalui jalur transportasi utama yang menghubungkan Kota Payakumbuh dengan bagian utara kabupaten. Bentang alamnya berupa dataran tinggi subur dan perbukitan landai. Kondisi tersebut mendukung pertanian tanaman pangan, hortikultura, dan peternakan unggas. Pasar Dangung-Dangung menjadi pusat interaksi ekonomi dan sosial. Pada hari pasar, masyarakat dari nagari sekitar seperti VII Koto Talago, Guguak VIII Koto, Sungai Talang, Kubang, dan Simpang Sugiran datang untuk menjual hasil pertanian dan memenuhi kebutuhan. Aktivitas ekonomi mendorong perkembangan permukiman dan jasa di sepanjang koridor jalan utama.",
+        questions: [
+          {
+            q: "1. Identifikasikan wilayah formal dan wilayah fungsional yang terdapat di Kecamatan Guguak.",
+            pedoman: "Wilayah formalnya berupa dataran tinggi subur, perbukitan landai, serta kawasan pertanian tanaman pangan/hortikultura dan peternakan unggas. Wilayah fungsionalnya berpusat pada Pasar Dangung-Dangung sebagai node perdagangan yang melayani nagari-nagari di sekitarnya."
+          },
+          {
+            q: "2. Jelaskan hubungan antara Pasar Dangung-Dangung sebagai node dengan nagari-nagari di sekitarnya sebagai hinterland.",
+            pedoman: "Pasar Dangung-Dangung berperan sebagai node atau simpul pusat kegiatan ekonomi dan sosial. Nagari sekitar (VII Koto Talago, Guguak VIII Koto, Sungai Talang, Kubang, dan Simpang Sugiran) berperan sebagai hinterland yang memasok hasil pertanian/peternakan dan tenaga kerja, sekaligus menerima layanan perdagangan barang dan jasa."
+          },
+          {
+            q: "3. Analisis dampak pertumbuhan permukiman dan jasa terhadap lahan pertanian serta lingkungan di koridor jalan utama.",
+            pedoman: "Pertumbuhan permukiman dan jasa dapat membuka lapangan kerja dan meningkatkan ekonomi lokal, tetapi berisiko memicu alih fungsi lahan pertanian produktif, mengganggu keseimbangan lingkungan/resapan air, serta meningkatkan kepadatan lalu lintas dan tekanan pada layanan publik."
+          },
+          {
+            q: "4. Rumuskan langkah strategis berbasis RTRW agar pembangunan tetap sesuai karakteristik wilayah dan berkelanjutan.",
+            pedoman: "Menetapkan zonasi tata ruang yang tegas, melindungi Lahan Pertanian Pangan Berkelanjutan (LP2B), mengarahkan pertumbuhan permukiman ke lokasi yang sesuai daya dukung lahan, memperkuat infrastruktur transportasi/drainase, serta melibatkan masyarakat nagari dalam pengawasan tata ruang."
+          }
+        ]
+      }
+    };
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'geomodul_guguak_2026_v1';
+    let moduleData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_MODULE_DATA));
+    if (!Array.isArray(moduleData.pemantik)) {
+      moduleData.pemantik = JSON.parse(JSON.stringify(DEFAULT_MODULE_DATA.pemantik));
+    }
+    let isAdminMode = false;
+    let currentTab = 'beranda';
+    let visitedTabs = new Set(['beranda']);
+    let userAnswersPG = {};
+    let quizSubmitted = false;
+    let kasusSelfScores = [0, 0, 0, 0];
+    let isGeneralized = false;
+    let currentNodeModel = 'guguak';
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function() {
+      renderAllStudentViews();
+      document.getElementById('welcome-module-title').textContent = moduleData.identitas.title;
+      restoreStudentIdentity();
+      lucide.createIcons();
+    };
+
+    function restoreStudentIdentity() {
+      try {
+        const identity = JSON.parse(sessionStorage.getItem('geomodul_student_identity'));
+        if (identity && identity.name && identity.className) {
+          document.getElementById('welcome-student-name').value = identity.name;
+          document.getElementById('welcome-student-class').value = identity.className;
+          applyStudentIdentity(identity);
+          document.getElementById('welcome-screen').classList.add('hidden');
+        }
+      } catch (error) {
+        sessionStorage.removeItem('geomodul_student_identity');
+      }
+    }
+
+    function applyStudentIdentity(identity) {
+      document.getElementById('student-name-input').value = identity.name;
+      document.getElementById('student-class-input').value = identity.className;
+    }
+
+    function beginModule(event) {
+      event.preventDefault();
+      const identity = {
+        name: document.getElementById('welcome-student-name').value.trim(),
+        className: document.getElementById('welcome-student-class').value.trim()
+      };
+      if (!identity.name || !identity.className) return;
+
+      sessionStorage.setItem('geomodul_student_identity', JSON.stringify(identity));
+      applyStudentIdentity(identity);
+      document.getElementById('welcome-screen').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function changeStudentIdentity() {
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      document.getElementById('welcome-student-name').focus();
+    }
+
+    function saveDataToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(moduleData));
+      renderAllStudentViews();
+      lucide.createIcons();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success' 
+        ? 'bg-emerald-900 text-white border-emerald-700' 
+        : 'bg-amber-900 text-white border-amber-700';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all transform translate-y-0 opacity-100 ${colors}`;
+      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-amber-300"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==================== NAVIGATION & PROGRESS ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      visitedTabs.add(tabId);
+
+      // Update Tab Buttons
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-emerald-800', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-stone-200/70');
+        } else {
+          btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-stone-200/70');
+        }
+      });
+
+      // Show Active Tab Content
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // Tab tetap ditampilkan sebagai satu halaman
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Update Progress Bar
+      const progress = Math.min(100, Math.round((visitedTabs.size / 4) * 100));
+      document.getElementById('progress-bar-fill').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${progress}%`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function switchMateriSub(subId) {
+      document.querySelectorAll('.materi-sub-btn').forEach(btn => {
+        if (btn.dataset.sub === subId) {
+          btn.classList.add('bg-teal-700', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-stone-100');
+        } else {
+          btn.classList.remove('bg-teal-700', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-stone-100');
+        }
+      });
+      document.querySelectorAll('.materi-sub-content').forEach(div => div.classList.add('hidden'));
+      document.getElementById(`sub-${subId}`).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // ==================== RENDER STUDENT VIEWS ====================
+    function renderAllStudentViews() {
+      const id = moduleData.identitas;
+      document.getElementById('nav-school-subtitle').textContent = id.school;
+      document.getElementById('hero-tahun').textContent = `Tahun Ajaran ${id.semester.split('/')[1]?.trim() || '2026/2027'}`;
+      document.getElementById('hero-fase').textContent = `SMA/MA ${id.fase}`;
+      document.getElementById('hero-title').textContent = id.title;
+      document.getElementById('hero-author').textContent = id.author;
+      document.getElementById('hero-school').textContent = id.school;
+      document.getElementById('footer-author').textContent = id.author;
+
+      // Informasi Umum Table List
+      const infoItems = [
+        { k: 'Penyusun', v: id.author },
+        { k: 'Satuan Pendidikan', v: id.school },
+        { k: 'Mata Pelajaran', v: 'Geografi' },
+        { k: 'Fase / Kelas', v: id.fase },
+        { k: 'Semester / TA', v: id.semester },
+        { k: 'Alokasi Waktu', v: id.alokasi },
+        { k: 'Model & Pendekatan', v: id.model },
+        { k: 'Moda & Target', v: id.moda }
+      ];
+      document.getElementById('info-umum-list').innerHTML = infoItems.map(item => `
+        <div class="py-2.5 flex justify-between gap-3">
+          <span class="text-slate-500 font-medium">${item.k}</span>
+          <span class="font-semibold text-slate-800 text-right">${item.v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('cp-text').textContent = id.cp;
+
+      // TP, ATP, Indikator Cards
+      document.getElementById('tp-atp-container').innerHTML = moduleData.tpAtp.map(item => `
+        <div class="rounded-2xl bg-stone-50/90 border border-stone-200 p-5 flex flex-col justify-between space-y-3 hover:border-emerald-400 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white font-bold text-xs flex items-center justify-center">TP ${item.no}</span>
+              <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">Urutan ATP #${item.no}</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-900 leading-snug">${item.tp}</h3>
+            <p class="text-xs text-slate-600"><strong>Alur (ATP):</strong> ${item.atp}</p>
+          </div>
+          <div class="pt-2 border-t border-stone-200/80">
+            <p class="text-[11px] text-emerald-900 bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-100">
+              <strong>Indikator:</strong> ${item.indikator}
+            </p>
+          </div>
+        </div>
+      `).join('');
+
+      // Pertanyaan Pemantik
+      document.getElementById('pemantik-grid').innerHTML = moduleData.pemantik.map((item, index) => `
+        <button type="button" class="flip-card h-44 text-left" onclick="this.classList.toggle('flipped')" aria-label="Balik kartu pertanyaan pemantik ${index + 1}">
+          <div class="flip-card-inner relative h-full">
+            <div class="flip-card-front absolute inset-0 rounded-2xl border border-amber-200 bg-amber-50 p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                <i data-lucide="rotate-cw" class="w-4 h-4 text-amber-700"></i>
+              </div>
+              <p class="font-bold text-sm text-slate-900 leading-relaxed">${item.q}</p>
+              <span class="text-[11px] font-semibold text-amber-800">Ketuk untuk melihat jawaban</span>
+            </div>
+            <div class="flip-card-back absolute inset-0 rounded-2xl border border-teal-200 bg-teal-50 p-5 flex flex-col justify-between">
+              <div class="flex items-center gap-2 text-teal-800">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                <span class="text-xs font-bold">Jawaban awal</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">${item.a}</p>
+              <span class="text-[11px] font-semibold text-teal-700">Ketuk untuk kembali</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      // Materi Topik 1
+      const mat = moduleData.materi;
+      document.getElementById('wilayah-intro-text').textContent = mat.wilayahIntro;
+      document.getElementById('definisi-ahli-grid').innerHTML = mat.tokoh.map(t => `
+        <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-emerald-400 transition-all space-y-2">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <i data-lucide="quote" class="w-4 h-4 text-amber-500"></i>
+            <span>${t.nama}</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">${t.definisi}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('formal-desc').textContent = mat.formalDesc;
+      document.getElementById('formal-examples').innerHTML = mat.formalExamples.map(ex => `
+        <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200 text-xs font-medium">${ex}</span>
+      `).join('');
+
+      document.getElementById('fungsional-desc').textContent = mat.fungsionalDesc;
+      document.getElementById('fungsional-examples').innerHTML = mat.fungsionalExamples.map(ex => `
+        <span class="px-2.5 py-1 rounded-lg bg-white text-teal-800 border border-teal-200 text-xs font-medium">${ex}</span>
+      `).join('');
+
+      document.getElementById('vernakular-desc').textContent = mat.vernakularDesc;
+      document.getElementById('vernakular-examples').innerHTML = mat.vernakularExamples.map(ex => `
+        <span class="px-2.5 py-1 rounded-lg bg-white text-amber-800 border border-amber-200 text-xs font-medium">${ex}</span>
+      `).join('');
+
+      // Tabel Perbandingan
+      document.getElementById('perbandingan-tbody').innerHTML = mat.perbandingan.map((row, i) => `
+        <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-stone-50/70'}">
+          <td class="p-4 font-bold text-slate-800">${row.aspek}</td>
+          <td class="p-4 text-slate-700">${row.formal}</td>
+          <td class="p-4 text-slate-700">${row.fungsional}</td>
+        </tr>
+      `).join('');
+
+      // Render Node Diagram
+      setNodeModel(currentNodeModel);
+
+      // Materi Topik 2
+      document.getElementById('reg-bintarto').textContent = mat.regBintarto;
+      document.getElementById('reg-surastopo').textContent = mat.regSurastopo;
+      document.getElementById('tujuan-regionalisasi-grid').innerHTML = mat.tujuanRegionalisasi.map((tj, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <span class="w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+          <h4 class="font-bold text-sm text-slate-900">${tj.title}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${tj.desc}</p>
+        </div>
+      `).join('');
+
+      renderGeneralisasiGrid();
+
+      // Materi Topik 3
+      document.getElementById('batas-wilayah-grid').innerHTML = mat.batasWilayah.map(b => `
+        <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-${b.color}-100 text-${b.color}-800 flex items-center justify-center">
+            <i data-lucide="${b.icon}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">${b.jenis}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${b.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('manfaat-grid').innerHTML = mat.manfaat.map(m => `
+        <div class="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200/80 flex items-start gap-3.5">
+          <div class="p-2 rounded-xl bg-emerald-700 text-white shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
+          <div>
+            <h4 class="font-bold text-base text-emerald-950">${m.aspek}</h4>
+            <p class="text-sm text-slate-700 mt-1 leading-relaxed">${m.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Tab 3: Glosarium, Simpulan, Pustaka
+      renderGlosarium();
+      document.getElementById('simpulan-text').textContent = mat.simpulan;
+      document.getElementById('pustaka-list').innerHTML = moduleData.pustaka.map(p => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="book" class="w-4 h-4 text-amber-600 shrink-0 mt-1"></i>
+          <span>${p}</span>
+        </li>
+      `).join('');
+
+      // Tab 4: Quiz & Studi Kasus
+      renderQuizPG();
+      renderStudiKasus();
+    }
+
+    // ==================== INTERACTIVE SIMULATIONS ====================
+    function setNodeModel(model) {
+      currentNodeModel = model;
+      const btnGuguak = document.getElementById('btn-node-guguak');
+      const btnJabo = document.getElementById('btn-node-jabodetabek');
+
+      if (model === 'guguak') {
+        btnGuguak.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow-sm transition-all";
+        btnJabo.className = "px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-stone-200 transition-all";
+      } else {
+        btnJabo.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow-sm transition-all";
+        btnGuguak.className = "px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-stone-200 transition-all";
+      }
+
+      const svg = document.getElementById('node-svg');
+      const infoPanel = document.getElementById('node-info-panel');
+
+      if (model === 'guguak') {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" />
+            </marker>
+          </defs>
+          <!-- Hinterland Region Zone -->
+          <ellipse cx="280" cy="160" rx="235" ry="135" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="280" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">ZONA HINTERLAND (NAGARI SEKITAR KEC. GUGUAK)</text>
+          
+          <!-- Flow Lines -->
+          <line x1="115" y1="95" x2="235" y2="145" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)"/>
+          <line x1="445" y1="95" x2="325" y2="145" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)"/>
+          <line x1="105" y1="225" x2="235" y2="175" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)"/>
+          <line x1="455" y1="225" x2="325" y2="175" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)"/>
+          <line x1="280" y1="270" x2="280" y2="205" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)"/>
+
+          <!-- Hinterland Nodes -->
+          <g transform="translate(95,85)">
+            <rect x="-65" y="-18" width="130" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">VII Koto Talago</text>
+          </g>
+          <g transform="translate(465,85)">
+            <rect x="-65" y="-18" width="130" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Guguak VIII Koto</text>
+          </g>
+          <g transform="translate(95,235)">
+            <rect x="-60" y="-18" width="120" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Sungai Talang</text>
+          </g>
+          <g transform="translate(465,235)">
+            <rect x="-65" y="-18" width="130" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Simpang Sugiran</text>
+          </g>
+          <g transform="translate(280,282)">
+            <rect x="-50" y="-15" width="100" height="30" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Kubang</text>
+          </g>
+
+          <!-- Central Node -->
+          <circle cx="280" cy="160" r="46" fill="#F59E0B" opacity="0.3" class="node-pulse"/>
+          <circle cx="280" cy="160" r="42" fill="#065F46" stroke="#FBBF24" stroke-width="3"/>
+          <text x="280" y="155" text-anchor="middle" font-size="10" font-weight="bold" fill="#FDE68A">NODE PUSAT</text>
+          <text x="280" y="169" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">Pasar Dangung-</text>
+          <text x="280" y="181" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">Dangung</text>
+        `;
+        infoPanel.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Studi Kasus Lokal</span>
+          <h4 class="font-display font-bold text-base text-slate-900">Pasar Dangung-Dangung</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Node (Pusat):</strong> Pasar Dangung-Dangung sebagai simpul perdagangan dan jasa di jalur utama Payakumbuh–utara kabupaten.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Hinterland (Penyangga):</strong> Nagari VII Koto Talago, Guguak VIII Koto, Sungai Talang, Kubang, dan Simpang Sugiran memasok hasil pertanian, hortikultura, dan unggas pada hari pasar.
+          </p>
+        `;
+      } else {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" />
+            </marker>
+          </defs>
+          <ellipse cx="280" cy="160" rx="230" ry="130" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="280" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">WILAYAH METROPOLITAN JABODETABEK</text>
+
+          <line x1="120" y1="120" x2="230" y2="155" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow2)"/>
+          <line x1="440" y1="120" x2="330" y2="155" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow2)"/>
+          <line x1="150" y1="245" x2="245" y2="185" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow2)"/>
+          <line x1="410" y1="245" x2="315" y2="185" stroke="#0F766E" stroke-width="2.5" class="flow-line" marker-end="url(#arrow2)"/>
+
+          <g transform="translate(100,110)">
+            <rect x="-55" y="-18" width="110" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="#065F46">Tangerang</text>
+          </g>
+          <g transform="translate(460,110)">
+            <rect x="-55" y="-18" width="110" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="#065F46">Bekasi</text>
+          </g>
+          <g transform="translate(145,255)">
+            <rect x="-50" y="-18" width="100" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="#065F46">Bogor</text>
+          </g>
+          <g transform="translate(415,255)">
+            <rect x="-50" y="-18" width="100" height="36" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+            <text y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="#065F46">Depok</text>
+          </g>
+
+          <circle cx="280" cy="160" r="46" fill="#F59E0B" opacity="0.3" class="node-pulse"/>
+          <circle cx="280" cy="160" r="42" fill="#065F46" stroke="#FBBF24" stroke-width="3"/>
+          <text x="280" y="155" text-anchor="middle" font-size="10" font-weight="bold" fill="#FDE68A">INTI / NODE</text>
+          <text x="280" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">JAKARTA</text>
+        `;
+        infoPanel.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-900">Studi Kasus Nasional</span>
+          <h4 class="font-display font-bold text-base text-slate-900">Jabodetabek</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Node (Pusat):</strong> DKI Jakarta sebagai pusat pemerintahan, jasa keuangan, dan perdagangan nasional.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Hinterland (Penyangga):</strong> Bogor, Depok, Tangerang, dan Bekasi menyuplai tenaga kerja komuter, bahan pangan, serta kawasan permukiman penyangga.
+          </p>
+        `;
+      }
+    }
+
+    // Generalisasi Grid Simulation
+    const detailedCells = [
+      'H','H','P','H','H','P',
+      'H','P','H','P','H','H',
+      'P','P','M','P','P','H',
+      'P','M','P','P','M','P',
+      'M','P','M','M','P','M',
+      'P','M','M','M','M','P'
+    ];
+    const generalizedCells = [
+      'H','H','H','H','H','H',
+      'H','H','H','H','H','H',
+      'P','P','P','P','P','P',
+      'P','P','P','P','P','P',
+      'M','M','M','M','M','M',
+      'M','M','M','M','M','M'
+    ];
+
+    function renderGeneralisasiGrid() {
+      const cells = isGeneralized ? generalizedCells : detailedCells;
+      const grid = document.getElementById('generalisasi-grid');
+      const label = document.getElementById('gen-status-label');
+      const btn = document.getElementById('btn-toggle-gen');
+
+      label.textContent = isGeneralized 
+        ? "Tampilan: Hasil Generalisasi (3 Zona Utama)" 
+        : "Tampilan: Data Lahan Detail (Kompleks)";
+      btn.textContent = isGeneralized 
+        ? "Tampilkan Data Detail" 
+        : "Sederhanakan Zona Lahan";
+
+      grid.innerHTML = cells.map(c => {
+        if (c === 'H') return `<div class="h-7 rounded-md bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center transition-all duration-300">Hutan</div>`;
+        if (c === 'P') return `<div class="h-7 rounded-md bg-amber-300 text-amber-950 text-[10px] font-bold flex items-center justify-center transition-all duration-300">Tani</div>`;
+        return `<div class="h-7 rounded-md bg-orange-400 text-white text-[10px] font-bold flex items-center justify-center transition-all duration-300">Mukim</div>`;
+      }).join('');
+    }
+
+    function toggleGeneralisasi() {
+      isGeneralized = !isGeneralized;
+      renderGeneralisasiGrid();
+    }
+
+    function classifyDensity() {
+      const val = parseFloat(document.getElementById('input-kepadatan').value) || 0;
+      const badge = document.getElementById('hasil-klasifikasi');
+      if (val < 200) {
+        badge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900";
+        badge.textContent = "Kepadatan Rendah (< 200 jiwa/km²) — Kuantitatif";
+      } else if (val <= 600) {
+        badge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900";
+        badge.textContent = "Kepadatan Sedang (200–600 jiwa/km²) — Kuantitatif";
+      } else {
+        badge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-900";
+        badge.textContent = "Kepadatan Tinggi (> 600 jiwa/km²) — Kuantitatif";
+      }
+    }
+
+    // ==================== GLOSARIUM ====================
+    function renderGlosarium() {
+      const query = (document.getElementById('glosarium-search')?.value || '').toLowerCase();
+      const filtered = moduleData.glosarium.filter(g => 
+        g.term.toLowerCase().includes(query) || g.def.toLowerCase().includes(query)
+      );
+
+      const container = document.getElementById('glosarium-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">Istilah "${query}" tidak ditemukan dalam glosarium.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(g => `
+        <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-teal-400 transition-all space-y-1.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-teal-100 text-teal-900 font-bold text-xs">${g.term}</span>
+          <p class="text-sm text-slate-700 leading-relaxed">${g.def}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== EVALUASI: PG & STUDI KASUS ====================
+    function renderQuizPG() {
+      const container = document.getElementById('quiz-questions-container');
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      container.innerHTML = moduleData.quizPG.map((item, qIdx) => {
+        const selected = userAnswersPG[qIdx];
+        const isCorrect = selected === item.answer;
+
+        return `
+          <div class="p-5 rounded-2xl bg-stone-50/70 border ${quizSubmitted ? (isCorrect ? 'border-emerald-400 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/20') : 'border-stone-200'} space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+              <p class="font-semibold text-sm sm:text-base text-slate-900">${item.q}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 pl-0 sm:pl-10">
+              ${item.options.map((opt, oIdx) => {
+                let btnStyle = "bg-white border-stone-200 text-slate-700 hover:border-teal-500";
+                if (selected === oIdx && !quizSubmitted) {
+                  btnStyle = "bg-teal-700 border-teal-700 text-white font-semibold shadow-sm";
+                } else if (quizSubmitted) {
+                  if (oIdx === item.answer) {
+                    btnStyle = "bg-emerald-600 border-emerald-600 text-white font-bold";
+                  } else if (selected === oIdx && oIdx !== item.answer) {
+                    btnStyle = "bg-rose-600 border-rose-600 text-white";
+                  } else {
+                    btnStyle = "bg-white border-stone-200 text-slate-400";
+                  }
+                }
+
+                return `
+                  <button onclick="selectOptionPG(${qIdx}, ${oIdx})" ${quizSubmitted ? 'disabled' : ''} class="text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition-all ${btnStyle}">
+                    <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${quizSubmitted ? `
+              <div class="ml-0 sm:ml-10 p-3.5 rounded-xl bg-white border border-stone-200 text-xs space-y-1">
+                <p class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${isCorrect ? '✓ Jawaban Benar (+4 Poin)' : `✕ Kurang Tepat. Kunci Jawaban: ${letters[item.answer]}`}
+                </p>
+                <p class="text-slate-600"><strong>Pembahasan:</strong> ${item.explanation}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectOptionPG(qIdx, oIdx) {
+      if (quizSubmitted) return;
+      userAnswersPG[qIdx] = oIdx;
+      renderQuizPG();
+    }
+
+    function submitQuiz() {
+      quizSubmitted = true;
+      renderQuizPG();
+      updateTotalScore();
+      showToast("Jawaban Pilihan Ganda berhasil diperiksa!");
+    }
+
+    function resetQuiz() {
+      userAnswersPG = {};
+      quizSubmitted = false;
+      renderQuizPG();
+      updateTotalScore();
+      showToast("Jawaban Pilihan Ganda telah direset.");
+    }
+
+    function renderStudiKasus() {
+      const sk = moduleData.studiKasus;
+      document.getElementById('kasus-title').textContent = sk.title;
+      document.getElementById('kasus-narasi').textContent = sk.narasi;
+
+      document.getElementById('kasus-questions-container').innerHTML = sk.questions.map((item, idx) => `
+        <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+          <p class="font-bold text-sm sm:text-base text-slate-900">${item.q}</p>
+          <textarea rows="3" placeholder="Tuliskan analisis geografismu di sini menggunakan konsep wilayah formal, fungsional, node, hinterland, dan RTRW..." class="w-full p-3.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+          
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button onclick="document.getElementById('pedoman-box-${idx}').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 bg-teal-100/80 hover:bg-teal-200 px-3.5 py-2 rounded-xl transition-all">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Tampilkan Pedoman Jawaban & Rubrik</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600">Skor Mandiri (0–4):</span>
+              <select onchange="setKasusScore(${idx}, this.value)" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
+                <option value="0" ${kasusSelfScores[idx] == 0 ? 'selected' : ''}>0 - Belum dijawab</option>
+                <option value="1" ${kasusSelfScores[idx] == 1 ? 'selected' : ''}>1 - Kurang tepat</option>
+                <option value="2" ${kasusSelfScores[idx] == 2 ? 'selected' : ''}>2 - Cukup sesuai</option>
+                <option value="3" ${kasusSelfScores[idx] == 3 ? 'selected' : ''}>3 - Baik & logis</option>
+                <option value="4" ${kasusSelfScores[idx] == 4 ? 'selected' : ''}>4 - Sangat lengkap</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="pedoman-box-${idx}" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 space-y-1">
+            <p class="font-bold text-amber-900">Pedoman Kunci Jawaban:</p>
+            <p class="leading-relaxed">${item.pedoman}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function setKasusScore(idx, val) {
+      kasusSelfScores[idx] = parseInt(val, 10) || 0;
+      updateTotalScore();
+    }
+
+    function updateTotalScore() {
+      // PG Score (max 40, 4 pts per correct)
+      let pgScore = 0;
+      if (quizSubmitted) {
+        const ptsPerQ = moduleData.quizPG.length > 0 ? (40 / moduleData.quizPG.length) : 0;
+        moduleData.quizPG.forEach((q, idx) => {
+          if (userAnswersPG[idx] === q.answer) pgScore += ptsPerQ;
+        });
+      }
+      pgScore = Math.round(pgScore);
+
+      // Studi Kasus Score: (jumlah skor / 16) * 60
+      const rawKasus = kasusSelfScores.reduce((a, b) => a + b, 0);
+      const maxRaw = moduleData.studiKasus.questions.length * 4;
+      const kasusScore = maxRaw > 0 ? Math.round((rawKasus / maxRaw) * 60) : 0;
+
+      const total = pgScore + kasusScore;
+
+      document.getElementById('score-pg-display').textContent = `${pgScore} / 40`;
+      document.getElementById('score-kasus-display').textContent = `${kasusScore} / 60`;
+      document.getElementById('score-total-display').textContent = `${total} / 100`;
+    }
+
+    // ==================== ADMIN MODE LOGIC ====================
+    function handleAdminButtonClick() {
+      if (isAdminMode) {
+        exitAdminMode();
+      } else {
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-error').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === '1234') {
+        closeAdminLoginModal();
+        enterAdminMode();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function enterAdminMode() {
+      isAdminMode = true;
+      document.getElementById('student-view').classList.add('hidden');
+      document.getElementById('student-nav-tabs').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+
+      const btn = document.getElementById('btn-admin-toggle');
+      btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm bg-emerald-700 text-white hover:bg-emerald-800";
+      document.getElementById('admin-btn-label').textContent = "Keluar Admin";
+
+      populateAdminForms();
+      lucide.createIcons();
+      showToast("Berhasil masuk ke Panel Admin Guru");
+    }
+
+    function exitAdminMode() {
+      isAdminMode = false;
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('student-view').classList.remove('hidden');
+      document.getElementById('student-nav-tabs').classList.remove('hidden');
+
+      const btn = document.getElementById('btn-admin-toggle');
+      btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100";
+      document.getElementById('admin-btn-label').textContent = "Panel Admin";
+
+      renderAllStudentViews();
+      lucide.createIcons();
+    }
+
+    function switchAdminSub(subId) {
+      document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+        if (btn.dataset.admsub === subId) {
+          btn.classList.add('bg-slate-900', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-stone-100');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-stone-100');
+        }
+      });
+      document.querySelectorAll('.admin-sub-content').forEach(div => div.classList.add('hidden'));
+      document.getElementById(`admsub-${subId}`).classList.remove('hidden');
+    }
+
+    function populateAdminForms() {
+      const id = moduleData.identitas;
+      document.getElementById('adm-title').value = id.title;
+      document.getElementById('adm-author').value = id.author;
+      document.getElementById('adm-school').value = id.school;
+      document.getElementById('adm-fase').value = id.fase;
+      document.getElementById('adm-alokasi').value = id.alokasi;
+      document.getElementById('adm-model').value = id.model;
+      document.getElementById('adm-cp').value = id.cp;
+
+      document.getElementById('adm-pemantik-list').innerHTML = moduleData.pemantik.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-800">Pertanyaan Pemantik #${idx + 1}</span>
+            <button onclick="deletePemantikAdmin(${idx})" class="text-xs text-rose-600 font-bold hover:underline">Hapus</button>
+          </div>
+          <input type="text" value="${item.q.replace(/"/g, '&quot;')}" oninput="moduleData.pemantik[${idx}].q = this.value; saveDataToStorage(); renderAllStudentViews(); lucide.createIcons();" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs font-bold">
+          <label class="block text-[11px] font-bold text-teal-800">Jawaban Singkat</label>
+          <textarea rows="3" oninput="moduleData.pemantik[${idx}].a = this.value; saveDataToStorage(); renderAllStudentViews(); lucide.createIcons();" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs">${item.a}</textarea>
+        </div>
+      `).join('');
+
+      // Render Tokoh Admin
+      document.getElementById('adm-tokoh-list').innerHTML = moduleData.materi.tokoh.map((tk, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <input type="text" value="${tk.nama.replace(/"/g, '&quot;')}" oninput="moduleData.materi.tokoh[${idx}].nama = this.value; saveDataToStorage();" class="w-2/3 p-2 rounded-xl border border-stone-300 text-xs font-bold">
+            <button onclick="deleteTokohAdmin(${idx})" class="text-xs text-rose-600 font-bold hover:underline">Hapus</button>
+          </div>
+          <textarea rows="2" oninput="moduleData.materi.tokoh[${idx}].definisi = this.value; saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs">${tk.definisi}</textarea>
+        </div>
+      `).join('');
+
+      // Jenis Wilayah Admin
+      document.getElementById('adm-formal-desc').value = moduleData.materi.formalDesc;
+      document.getElementById('adm-formal-ex').value = moduleData.materi.formalExamples.join(', ');
+      document.getElementById('adm-fungsional-desc').value = moduleData.materi.fungsionalDesc;
+      document.getElementById('adm-fungsional-ex').value = moduleData.materi.fungsionalExamples.join(', ');
+      document.getElementById('adm-vernakular-desc').value = moduleData.materi.vernakularDesc;
+      document.getElementById('adm-vernakular-ex').value = moduleData.materi.vernakularExamples.join(', ');
+      document.getElementById('adm-simpulan').value = moduleData.materi.simpulan;
+
+      // Glosarium Admin
+      document.getElementById('adm-glosarium-list').innerHTML = moduleData.glosarium.map((g, idx) => `
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <div class="flex justify-between items-center gap-2">
+            <input type="text" value="${g.term.replace(/"/g, '&quot;')}" oninput="moduleData.glosarium[${idx}].term = this.value; saveDataToStorage();" class="w-full p-1.5 rounded-lg border border-stone-300 text-xs font-bold">
+            <button onclick="deleteGlosariumAdmin(${idx})" class="text-xs text-rose-600 font-bold shrink-0">Hapus</button>
+          </div>
+          <textarea rows="2" oninput="moduleData.glosarium[${idx}].def = this.value; saveDataToStorage();" class="w-full p-1.5 rounded-lg border border-stone-300 text-xs">${g.def}</textarea>
+        </div>
+      `).join('');
+
+      // Bank Soal PG Admin
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      document.getElementById('adm-pg-list').innerHTML = moduleData.quizPG.map((qItem, qIdx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Soal PG #${qIdx + 1}</span>
+            <button onclick="deletePGQuestionAdmin(${qIdx})" class="text-xs text-rose-600 font-bold hover:underline">Hapus Soal</button>
+          </div>
+          <input type="text" value="${qItem.q.replace(/"/g, '&quot;')}" oninput="moduleData.quizPG[${qIdx}].q = this.value; saveDataToStorage();" class="w-full p-2.5 rounded-xl border border-stone-300 text-xs font-bold">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${qItem.options.map((opt, oIdx) => `
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600 w-4">${letters[oIdx]}.</span>
+                <input type="text" value="${opt.replace(/"/g, '&quot;')}" oninput="moduleData.quizPG[${qIdx}].options[${oIdx}] = this.value; saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs">
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label class="block text-[11px] font-bold text-emerald-800 mb-1">Kunci Jawaban</label>
+              <select onchange="moduleData.quizPG[${qIdx}].answer = parseInt(this.value, 10); saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs font-bold bg-white">
+                ${letters.map((l, idx) => `<option value="${idx}" ${qItem.answer === idx ? 'selected' : ''}>Pilihan ${l}</option>`).join('')}
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11
+              <input type="text" value="${qItem.explanation.replace(/"/g, '&quot;')}" oninput="moduleData.quizPG[${qIdx}].explanation = this.value; saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs">
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Studi Kasus Admin
+      document.getElementById('adm-kasus-title').value = moduleData.studiKasus.title;
+      document.getElementById('adm-kasus-narasi').value = moduleData.studiKasus.narasi;
+      document.getElementById('adm-kasus-questions-list').innerHTML = moduleData.studiKasus.questions.map((kq, idx) => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+          <label class="block text-xs font-bold text-teal-800">Pertanyaan Studi Kasus #${idx + 1}</label>
+          <input type="text" value="${kq.q.replace(/"/g, '&quot;')}" oninput="moduleData.studiKasus.questions[${idx}].q = this.value; saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs font-bold">
+          <label class="block text-xs font-bold text-amber-800">Pedoman Jawaban</label>
+          <textarea rows="2" oninput="moduleData.studiKasus.questions[${idx}].pedoman = this.value; saveDataToStorage();" class="w-full p-2 rounded-xl border border-stone-300 text-xs">${kq.pedoman}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function saveAdminGeneral() {
+      moduleData.identitas.title = document.getElementById('adm-title').value;
+      moduleData.identitas.author = document.getElementById('adm-author').value;
+      moduleData.identitas.school = document.getElementById('adm-school').value;
+      moduleData.identitas.fase = document.getElementById('adm-fase').value;
+      moduleData.identitas.alokasi = document.getElementById('adm-alokasi').value;
+      moduleData.identitas.model = document.getElementById('adm-model').value;
+      moduleData.identitas.cp = document.getElementById('adm-cp').value;
+      saveDataToStorage();
+    }
+
+    function saveAdminMateriText() {
+      moduleData.materi.formalDesc = document.getElementById('adm-formal-desc').value;
+      moduleData.materi.formalExamples = document.getElementById('adm-formal-ex').value.split(',').map(s => s.trim()).filter(Boolean);
+      moduleData.materi.fungsionalDesc = document.getElementById('adm-fungsional-desc').value;
+      moduleData.materi.fungsionalExamples = document.getElementById('adm-fungsional-ex').value.split(',').map(s => s.trim()).filter(Boolean);
+      moduleData.materi.vernakularDesc = document.getElementById('adm-vernakular-desc').value;
+      moduleData.materi.vernakularExamples = document.getElementById('adm-vernakular-ex').value.split(',').map(s => s.trim()).filter(Boolean);
+      moduleData.materi.simpulan = document.getElementById('adm-simpulan').value;
+      saveDataToStorage();
+    }
+
+    function saveAdminKasus() {
+      moduleData.studiKasus.title = document.getElementById('adm-kasus-title').value;
+      moduleData.studiKasus.narasi = document.getElementById('adm-kasus-narasi').value;
+      saveDataToStorage();
+    }
+
+    // Add / Delete Helpers in Admin
+    function addTokohAdmin() {
+      moduleData.materi.tokoh.push({ nama: "Nama Ahli Baru", definisi: "Definisi wilayah menurut ahli..." });
+      saveDataToStorage();
+      populateAdminForms();
+    }
+    function deleteTokohAdmin(idx) {
+      moduleData.materi.tokoh.splice(idx, 1);
+      saveDataToStorage();
+      populateAdminForms();
+    }
+
+    function addGlosariumAdmin() {
+      moduleData.glosarium.push({ term: "Istilah Baru", def: "Pengertian istilah geografis..." });
+      saveDataToStorage();
+      populateAdminForms();
+    }
+    function deleteGlosariumAdmin(idx) {
+      moduleData.glosarium.splice(idx, 1);
+      saveDataToStorage();
+      populateAdminForms();
+    }
+
+    function addPemantikAdmin() {
+      moduleData.pemantik.push({
+        q: "Pertanyaan pemantik baru...",
+        a: "Jawaban singkat..."
+      });
+      saveDataToStorage();
+      renderAllStudentViews();
+      populateAdminForms();
+      lucide.createIcons();
+    }
+    function deletePemantikAdmin(idx) {
+      moduleData.pemantik.splice(idx, 1);
+      saveDataToStorage();
+      renderAllStudentViews();
+      populateAdminForms();
+      lucide.createIcons();
+    }
+
+    function addPGQuestionAdmin() {
+      moduleData.quizPG.push({
+        q: "Pertanyaan pilihan ganda baru...",
+        options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D", "Pilihan E"],
+        answer: 0,
+        explanation: "Pembahasan jawaban..."
+      });
+      saveDataToStorage();
+      populateAdminForms();
+    }
+    function deletePGQuestionAdmin(idx) {
+      moduleData.quizPG.splice(idx, 1);
+      saveDataToStorage();
+      populateAdminForms();
+    }
+
+    // Export / Import / Reset Data
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(moduleData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "bahan_ajar_geografi_wilayah_2026.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast("File backup JSON berhasil diunduh!");
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.identitas && parsed.materi && parsed.quizPG) {
+            moduleData = parsed;
+            if (!Array.isArray(moduleData.pemantik)) {
+              moduleData.pemantik = JSON.parse(JSON.stringify(DEFAULT_MODULE_DATA.pemantik));
+            }
+            saveDataToStorage();
+            renderAllStudentViews();
+            populateAdminForms();
+            showToast("Data bahan ajar berhasil diimpor!");
+          } else {
+            showToast("Format file JSON tidak valid.", "error");
+          }
+        } catch (err) {
+          showToast("Gagal membaca file JSON.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-confirm-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-confirm-modal').classList.add('hidden');
+    }
+    function confirmResetDefault() {
+      moduleData = JSON.parse(JSON.stringify(DEFAULT_MODULE_DATA));
+      localStorage.removeItem(STORAGE_KEY);
+      saveDataToStorage();
+      renderAllStudentViews();
+      populateAdminForms();
+      closeResetModal();
+      showToast("Semua konten dikembalikan ke modul asli!");
+    }
+  </script>
+</body>
+</html>
